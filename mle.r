@@ -1,4 +1,4 @@
-lybrary(gamlss)
+library(gamlss)
 library(numDeriv)
 library(gsl)
 
@@ -104,11 +104,11 @@ MLE <- function(y, transf=c("sinh","asinh","Tukey"), plot.it=TRUE,
 		x <- y
 	    hist(x, freq=FALSE, breaks=20, main=paste0("h(t)=",transf," and ",dist," baseline distribution"))
 	    curve(ff(x), col="blue", add=TRUE)
+	    x0 <- seq(min(x),max(x),length=1000)
+	    out_$ff <- cbind(x0,ff(x0))
 	}
 	ytilde <- ih((y - out_$coef[1])/out_$coef[2])
 	z <- (ytilde - out_$coef[3])/out_$coef[4]
-	x0 <- seq(min(x),max(x),length=1000)
-	out_$ff <- cbind(x0,ff(x0))
 	ff <- function(x){
 	      ytilde <- ih((y-x[1])/x[2])
 		 -sum(log(g_nu(((ytilde-x[3])/x[4])^2,x[5])/(x[2]*x[4]*dh(ytilde))))
